@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海海派文化遗址：商务印书馆第五印刷所</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #f4f1ea;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+        /* 动态背景层 */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .vintage-sepia {
+            filter: sepia(0.3) contrast(1.1);
+            transition: filter 0.3s ease;
+        }
+        .vintage-sepia:hover {
+            filter: sepia(0) contrast(1);
+        }
+        .red-accent {
+            color: #8b0000;
+        }
+        /* Swiper 自定义样式 */
+        .swiper {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 300px;
+            height: 450px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            filter: sepia(0.2);
+            transition: filter 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .swiper-slide-active {
+            filter: sepia(0);
+        }
+        .slide-content {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+        }
+        .slide-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slide-caption {
+            padding: 15px;
+            text-align: center;
+            background: #fff;
+            border-top: 1px solid #eee;
+            border-radius: 0 0 10px 10px;
+            font-weight: bold;
+            color: #8b0000;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- 导航 -->
+    <nav class="bg-[#8b0000] text-[#f4f1ea] p-4 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-widest">海派印记 · 红色传承</h1>
+            <div class="space-x-4 text-sm">
+                <a href="#history" class="hover:text-yellow-200 transition">历史回眸</a>
+                <a href="#gallery" class="hover:text-yellow-200 transition">影像档案</a>
+                <a href="#interact" class="hover:text-yellow-200 transition">AI重现</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部 -->
+    <header class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="/static/商务印书馆图片资料/1926年摄第五印刷所.png" class="w-full h-full object-cover opacity-40 vintage-sepia" alt="第五印刷所背景">
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-5xl md:text-7xl font-bold mb-4 text-[#2c2c2c] drop-shadow-md">商务印书馆<br><span class="red-accent text-4xl md:text-6xl">第五印刷所</span></h2>
+            <p class="text-xl italic mt-4 border-t-2 border-[#8b0000] inline-block pt-2">海纳百川 · 兼容并蓄 · 红色出版</p>
+        </div>
+    </header>
+
+    <!-- 历史部分 -->
+    <section id="history" class="py-16 container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="prose prose-lg text-justify">
+                <h3 class="text-3xl font-bold mb-6 border-l-4 border-[#8b0000] pl-4">历史迷雾中的红色印迹</h3>
+                <p class="mb-4">
+                    上海海派文化不仅是十里洋场的繁华，更是红色基因的传承。在海派文化的孕育下，商务印书馆第五印刷所等遗址见证了中国出版业工人的奋斗与抗争。
+                </p>
+                <p class="mb-4">
+                   1932年的一幅老地图标注了25个印刷厂地址，勾勒出一幅工运拼图。其中，“又新印刷所”是中国首版《共产党宣言》的诞生地。而位于梅白克路（今新昌路）的<strong>中共中央秘密印刷厂</strong>，更是隐蔽战线的传奇。
+                </p>
+                <p>
+                    在那段白色恐怖时期，钱之光同志以烟纸店老板身份为掩护，在三楼设立印刷车间。利用对面派克路工地轰鸣声作掩护，这里源源不断地出版进步刊物，并将珍贵的战略物资输送到瑞金中央临时政府。
+                </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="/static/商务印书馆图片资料/商务印书馆工人.jpg" class="w-full h-64 object-cover rounded shadow-lg vintage-sepia transform hover:scale-105 transition duration-500" alt="工人">
+                <img src="/static/商务印书馆图片资料/徐梅坤.png" class="w-full h-64 object-cover rounded shadow-lg vintage-sepia transform hover:scale-105 transition duration-500 mt-8" alt="徐梅坤">
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊 (Swiper Effect Cards) -->
+    <section id="gallery" class="py-16 bg-[#e8e4d9]/50 backdrop-blur-sm">
+        <div class="container mx-auto px-4 overflow-hidden">
+            <h3 class="text-3xl font-bold mb-10 text-center red-accent">珍贵影像档案（左右滑动翻阅）</h3>
+            
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/第五印刷所1.png" alt="第五印刷所旧影">
+                        </div>
+                        <div class="slide-caption">第五印刷所旧影</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/一二八事变被炸毁的商务印书馆.png" alt="一二八事变遗迹">
+                        </div>
+                        <div class="slide-caption">一二八事变遗迹</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/商务印书馆合影.jpeg" alt="历史合影">
+                        </div>
+                        <div class="slide-caption">历史合影</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/陈云给商务印书馆的题词.jpg" alt="陈云题词">
+                        </div>
+                        <div class="slide-caption">陈云题词</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/五卅运动茅盾等人编印《公理日报》.webp" alt="五卅运动公理日报">
+                        </div>
+                        <div class="slide-caption">五卅运动公理日报</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/工人党组织.jpg" alt="工人党组织">
+                        </div>
+                        <div class="slide-caption">工人党组织</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/祝志澄.webp" alt="祝志澄">
+                        </div>
+                        <div class="slide-caption">祝志澄</div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slide-content">
+                            <img src="/static/商务印书馆图片资料/茅盾.webp" alt="茅盾">
+                        </div>
+                        <div class="slide-caption">茅盾</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互动部分 -->
+    <section id="interact" class="py-16 container mx-auto px-4">
+        <div class="bg-white/90 backdrop-blur rounded-xl shadow-2xl overflow-hidden border border-[#dcd9cf]">
+            <div class="p-8 md:p-12 text-center">
+                <h3 class="text-3xl font-bold mb-4 red-accent">跨越时空的对话 · AI 历史重现</h3>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+                    输入您的想象，利用 Google Gemini 3 Pro 生成模型，重现 1930 年代上海商务印书馆或秘密印刷所的海派风貌。
+                </p>
+                
+                <div class="max-w-3xl mx-auto mb-6">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">OpenRouter API Key</label>
+                    <input type="password" id="apiKeyInput" 
+                        placeholder="请输入您的 OpenRouter API Key" 
+                        class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8b0000] focus:outline-none text-lg font-serif">
+                </div>
+                
+                <div class="max-w-3xl mx-auto flex flex-col md:flex-row gap-4 mb-8">
+                    <input type="text" id="promptInput" 
+                        placeholder="例如：1930年代上海商务印书馆，红色砖墙，繁忙的街道，复古海派风格..." 
+                        class="flex-1 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8b0000] focus:outline-none text-lg font-serif"
+                        value="1930年代上海商务印书馆第五印刷所，繁忙的印刷车间，海派建筑风格，复古，高细节">
+                    <button onclick="generateImage()" id="genBtn"
+                        class="bg-[#8b0000] text-white px-8 py-4 rounded-lg hover:bg-[#600000] transition font-bold shadow-lg flex items-center justify-center gap-2">
+                        <span id="btnText">生成影像</span>
+                        <svg id="loadingIcon" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="resultArea" class="hidden min-h-[400px] bg-gray-100 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300 relative">
+                    <img id="generatedImage" src="" class="max-w-full max-h-[600px] rounded-lg shadow-xl" alt="AI Generated">
+                    <div class="absolute bottom-4 right-4 bg-white/80 px-3 py-1 rounded text-xs text-gray-600">Powered by Google Gemini 3 Pro</div>
+                </div>
+                <p id="errorMsg" class="hidden text-red-600 mt-4"></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#2c2c2c] text-[#dcd9cf] py-8 text-center relative z-10">
+        <p class="opacity-80">© 2025 上海海派文化遗址数字展 · 商务印书馆第五印刷所专题</p>
+        <p class="text-sm opacity-50 mt-2">Powered by Google Gemini API & OpenRouter</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Swiper 初始化 - 3D 卡片翻页效果
+        var swiper = new Swiper(".mySwiper", {
+            effect: "cards",
+            grabCursor: true,
+            cardsEffect: {
+                perSlideOffset: 8,
+                perSlideRotate: 2,
+                rotate: true,
+                slideShadows: true,
+            },
+            initialSlide: 2,
+        });
+
+        // 动态背景 Canvas 动画
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = `rgba(139, 0, 0, ${Math.random() * 0.1})`; // 淡红色尘埃
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+                if (this.y < 0) this.y = height;
+                if (this.y > height) this.y = 0;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            // 绘制老旧纸张纹理噪点
+            for(let i=0; i<100; i++) {
+                 const x = Math.random() * width;
+                 const y = Math.random() * height;
+                 ctx.fillStyle = `rgba(100, 80, 50, ${Math.random() * 0.05})`;
+                 ctx.fillRect(x, y, 2, 2);
+            }
+            // 绘制粒子
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // AI 生成逻辑保持不变
+        async function generateImage() {
+            const prompt = document.getElementById('promptInput').value;
+            const apiKey = document.getElementById('apiKeyInput').value;
+            const btn = document.getElementById('genBtn');
+            const btnText = document.getElementById('btnText');
+            const loadingIcon = document.getElementById('loadingIcon');
+            const resultArea = document.getElementById('resultArea');
+            const img = document.getElementById('generatedImage');
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!apiKey) {
+                errorMsg.textContent = "请先输入 API Key";
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+            btnText.textContent = '正在绘制...';
+            loadingIcon.classList.remove('hidden');
+            errorMsg.classList.add('hidden');
+            resultArea.classList.add('hidden');
+
+            try {
+                const response = await fetch('/generate-image', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ prompt: prompt, api_key: apiKey })
+                });
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+                img.src = data.url;
+                resultArea.classList.remove('hidden');
+            } catch (err) {
+                errorMsg.textContent = "生成失败: " + err.message;
+                errorMsg.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+                btnText.textContent = '生成影像';
+                loadingIcon.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
